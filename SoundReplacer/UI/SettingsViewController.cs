@@ -16,11 +16,11 @@ namespace SoundReplacer.UI
     {
         private SongPreviewPlayer _songPreviewPlayer = null!;
         private PluginConfig _config = null!;
-        private MenuMusicPatches _menuMusicPatches = null!;
+        private MenuMusicPatches? _menuMusicPatches;
         private BasicUIAudioManager _basicUIAudioManager = null!;
 
         [Inject]
-        private void Construct(SongPreviewPlayer songPreviewPlayer, PluginConfig config, MenuMusicPatches menuMusicPatches)
+        private void Construct(SongPreviewPlayer songPreviewPlayer, PluginConfig config, [InjectOptional] MenuMusicPatches? menuMusicPatches)
         {
             _songPreviewPlayer = songPreviewPlayer;
             _config = config;
@@ -76,11 +76,31 @@ namespace SoundReplacer.UI
             get => _config.MenuMusic;
             set
             {
+                if (_menuMusicPatches == null)
+                {
+                    return;
+                }
+
                 _config.MenuMusic = value;
                 _menuMusicPatches.ApplyMenuMusic();
                 _songPreviewPlayer.CrossfadeToDefault();
             }
         }
+
+        [UIValue("menu-music-enabled")]
+        protected bool MenuMusicEnabled => MenuMusicCompatibility.IsMenuMusicEnabled;
+
+        [UIValue("menu-music-disabled")]
+        protected bool MenuMusicDisabled => !MenuMusicCompatibility.IsMenuMusicEnabled;
+
+        [UIValue("menu-music-notice")]
+        protected string MenuMusicNotice =>
+            $"Menu music is disabled because {MenuMusicCompatibility.ConflictingPluginName} is installed and already replaces it.";
+
+        [UIValue("menu-music-notice-hint")]
+        protected string MenuMusicNoticeHint =>
+            $"Two mods replacing the menu music at the same time conflict, and {MenuMusicCompatibility.ConflictingPluginName} would override this setting anyway. " +
+            "Your SoundReplacer menu music choice is kept, and comes back if you remove that mod.";
 
         [UIValue("click-sound")]
         protected string SettingCurrentClickSound

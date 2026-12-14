@@ -13,7 +13,14 @@ namespace SoundReplacer.Installers
             Container.BindInterfacesTo<MenuButtonManager>().AsSingle();
 
             Container.BindInterfacesTo<ClickSoundPatch>().AsSingle();
-            Container.BindInterfacesAndSelfTo<MenuMusicPatches>().AsSingle();
+            if (MenuMusicCompatibility.IsMenuMusicEnabled)
+            {
+                Container.BindInterfacesAndSelfTo<MenuMusicPatches>().AsSingle();
+            }
+            else
+            {
+                Plugin.Log.Info($"{MenuMusicCompatibility.ConflictingPluginName} is installed, menu music replacement is disabled.");
+            }
             Container.BindInterfacesTo<LevelClearedSoundPatch>().AsSingle();
         }
     }

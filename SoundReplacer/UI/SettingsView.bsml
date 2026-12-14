@@ -2,7 +2,10 @@
   <vertical vertical-fit="PreferredSize" spacing="2">
     <dropdown-list-setting options="sound-list" value="good-hitsound" text="Good hit sound" apply-on-change="true" />
     <dropdown-list-setting options="sound-list" value="bad-hitsound" text="Bad hit sound" apply-on-change="true" />
-    <dropdown-list-setting options="sound-list" value="menu-music" text="Menu music" apply-on-change="true" />
+    <dropdown-list-setting options="sound-list" value="menu-music" text="Menu music" apply-on-change="true" active="~menu-music-enabled" />
+    <vertical preferred-width="90" active="~menu-music-disabled">
+      <text text="~menu-music-notice" hover-hint="~menu-music-notice-hint" word-wrapping="true" font-size="3.5" font-color="#FFAA44" align="Center" />
+    </vertical>
     <dropdown-list-setting options="sound-list" value="click-sound" text="Click sound" apply-on-change="true" />
     <dropdown-list-setting options="sound-list" value="success-sound" text="Level success" apply-on-change="true" />
     <dropdown-list-setting options="sound-list" value="fail-sound" text="Level fail" apply-on-change="true" />
