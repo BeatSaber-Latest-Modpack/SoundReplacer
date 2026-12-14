@@ -15,8 +15,8 @@
     <PluginId>SoundReplacer</PluginId>
     <PluginName>SoundReplacer</PluginName>
     <Authors>Otiosum</Authors>
-    <Version>2.0.1</Version>
-    <GameVersion>1.37.4</GameVersion>
+    <Version>2.0.1+modpack.1</Version>
+    <GameVersion>1.46.0</GameVersion>
     <Description>Easily replace in-game sounds.</Description>
   </PropertyGroup>
 
